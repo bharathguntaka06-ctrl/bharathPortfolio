@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharath Guntaka - Senior Network Engineer</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-name {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #111827;
+        }
+
+        .logo-title {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            color: #374151;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: #374151;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 100%);
+            padding-top: 80px;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 6rem 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 9999px;
+            color: #1d4ed8;
+            font-size: 0.875rem;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        .hero-title {
+            font-size: 3.75rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.1;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: #4b5563;
+            line-height: 1.6;
+            max-width: 40rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            color: #4b5563;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-meta-item i {
+            color: #2563eb;
+        }
+
+        .hero-meta-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #d1d5db;
+            border-radius: 50%;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1rem;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 2rem;
+            background: white;
+            color: #374151;
+            font-weight: 600;
+            border: 2px solid #d1d5db;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .hero-stats {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .hero-stats::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #60a5fa 0%, #818cf8 100%);
+            border-radius: 1.5rem;
+            transform: rotate(3deg);
+            z-index: -1;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: linear-gradient(135deg, #eff6ff 0%, #e0e7ff 100%);
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            max-width: 48rem;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 9999px;
+            color: #1d4ed8;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* About Cards */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .about-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 100%);
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .about-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .about-card-icon {
+            width: 48px;
+            height: 48px;
+            background-color: #2563eb;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover .about-card-icon {
+            transform: scale(1.1);
+        }
+
+        .about-card-icon i {
+            color: white;
+        }
+
+        .about-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .about-card-description {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* Experience Cards */
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .experience-card {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-header {
+            height: 8px;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+        }
+
+        .experience-content {
+            padding: 2rem;
+        }
+
+        .experience-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 2rem;
+        }
+
+        .experience-info {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .experience-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .experience-icon i {
+            color: white;
+        }
+
+        .experience-details h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            color: #4b5563;
+            margin-bottom: 0.75rem;
+        }
+
+        .experience-company {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .meta-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #d1d5db;
+            border-radius: 50%;
+        }
+
+        .experience-description {
+            color: #4b5563;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .experience-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .badge-current {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #86efac;
+        }
+
+        .badge-past {
+            background-color: #f3f4f6;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .experience-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .highlight-item {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .highlight-item i {
+            color: #2563eb;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .highlight-item span {
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 100%);
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-icon {
+            padding: 0.75rem;
+            background-color: #2563eb;
+            border-radius: 0.75rem;
+        }
+
+        .skill-icon i {
+            color: white;
+        }
+
+        .skill-card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            padding: 0.625rem 0.75rem;
+            background: white;
+            color: #374151;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            transition: all 0.2s;
+        }
+
+        .skill-item:hover {
+            border-color: #93c5fd;
+            background-color: #eff6ff;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-header {
+            height: 8px;
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-company {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+            transition: color 0.2s;
+        }
+
+        .project-card:hover .project-title {
+            color: #2563eb;
+        }
+
+        .project-description {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            padding: 0.375rem 0.75rem;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            border: 1px solid #bfdbfe;
+        }
+
+        .project-impact {
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .impact-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .impact-value {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 72rem;
+            margin: 0 auto 4rem;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 100%);
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #2563eb;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1);
+        }
+
+        .contact-icon i {
+            color: white;
+        }
+
+        .contact-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-value {
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            max-width: 42rem;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            border: 1px solid #e5e7eb;
+            padding: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem 1rem;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            color: #111827;
+            font-family: inherit;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            ring: 2px;
+            ring-color: #bfdbfe;
+        }
+
+        .form-group textarea {
+            resize: none;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .form-submit:hover {
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #1e293b 0%, #1e3a8a 100%);
+            color: white;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-logo-box {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .footer-logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-name {
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .footer-title {
+            font-size: 0.875rem;
+            color: #93c5fd;
+        }
+
+        .footer-copyright {
+            color: #93c5fd;
+            font-size: 0.875rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-social a {
+            color: #93c5fd;
+            transition: color 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                display: none;
+            }
+
+            .about-grid,
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .about-grid,
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        .bg-gradient-alt {
+            background: linear-gradient(135deg, #f1f5f9 0%, #dbeafe 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-box">BG</div>
+                <div class="logo-text">
+                    <div class="logo-name">Bharath Guntaka</div>
+                    <div class="logo-title">Network Engineer</div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">Senior Network Engineer</div>
+                
+                <div>
+                    <h1 class="hero-title">Bharath Guntaka</h1>
+                    <p class="hero-description">
+                        Designing and securing enterprise networks that power critical business operations 
+                        across financial services, energy, and healthcare sectors.
+                    </p>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>Tulsa, Oklahoma, USA</span>
+                    </div>
+                    <div class="hero-meta-dot"></div>
+                    <div class="hero-meta-item">
+                        <i data-lucide="briefcase"></i>
+                        <span>BOK Financial</span>
+                    </div>
+                    <div class="hero-meta-dot"></div>
+                    <div class="hero-meta-item">
+                        <i data-lucide="phone"></i>
+                        <span>832-323-3384</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">
+                        <span>Get In Touch</span>
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+                    <a href="#" class="btn-secondary">
+                        <i data-lucide="download"></i>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Years Experience</span>
+                    <span class="stat-value">6+</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Projects Delivered</span>
+                    <span class="stat-value">50+</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Network Uptime</span>
+                    <span class="stat-value">99.9%</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Cloud Platforms</span>
+                    <span class="stat-value">3</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">About Me</div>
+                <h2 class="section-title">Building Resilient Network Infrastructure for Enterprise Success</h2>
+                <p class="section-description">
+                    I bring over 6 years of specialized experience in designing, implementing, and maintaining 
+                    high-availability enterprise networks. My expertise spans across critical industries including 
+                    financial services, energy infrastructure, and healthcare, where network reliability and 
+                    security are paramount.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i data-lucide="server"></i>
+                    </div>
+                    <h3 class="about-card-title">Enterprise Architecture</h3>
+                    <p class="about-card-description">
+                        Designing scalable, resilient network infrastructures that support business-critical 
+                        operations with 99.9% uptime guarantees.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i data-lucide="cloud"></i>
+                    </div>
+                    <h3 class="about-card-title">Cloud Integration</h3>
+                    <p class="about-card-description">
+                        Seamless hybrid cloud connectivity across Azure, AWS, and GCP, enabling secure and 
+                        efficient multi-cloud strategies.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <h3 class="about-card-title">Security & Compliance</h3>
+                    <p class="about-card-description">
+                        Implementing robust security frameworks ensuring PCI DSS and GDPR compliance while 
+                        protecting sensitive data.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="bg-gradient-alt">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Career Journey</div>
+                <h2 class="section-title">Professional Experience</h2>
+            </div>
+
+            <div class="experience-list">
+                <!-- BOK Financial -->
+                <div class="experience-card">
+                    <div class="experience-header"></div>
+                    <div class="experience-content">
+                        <div class="experience-top">
+                            <div class="experience-info">
+                                <div class="experience-icon">
+                                    <i data-lucide="briefcase"></i>
+                                </div>
+                                <div class="experience-details">
+                                    <h3>Sr. Network Engineer</h3>
+                                    <div class="experience-meta">
+                                        <span class="experience-company">BOK Financial</span>
+                                        <div class="meta-dot"></div>
+                                        <span>Tulsa, Oklahoma, USA</span>
+                                    </div>
+                                    <p class="experience-description">
+                                        Regional financial services company providing banking, wealth management, 
+                                        and financial solutions.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="experience-badge badge-current">Oct 2024 - Present</div>
+                        </div>
+                        <div class="experience-highlights">
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Designed high-availability enterprise network architectures across data centers and branch locations</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Implemented SD-WAN solutions, reducing WAN costs while improving performance</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Integrated Azure and Google Cloud networking into hybrid environments</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Automated network provisioning using Python, Ansible, and Cisco Prime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Magellan Midstream -->
+                <div class="experience-card">
+                    <div class="experience-header"></div>
+                    <div class="experience-content">
+                        <div class="experience-top">
+                            <div class="experience-info">
+                                <div class="experience-icon">
+                                    <i data-lucide="briefcase"></i>
+                                </div>
+                                <div class="experience-details">
+                                    <h3>Sr. Network Engineer</h3>
+                                    <div class="experience-meta">
+                                        <span class="experience-company">Magellan Midstream</span>
+                                        <div class="meta-dot"></div>
+                                        <span>Tulsa, Oklahoma, USA</span>
+                                    </div>
+                                    <p class="experience-description">
+                                        Publicly traded MLP engaged in transportation, storage, and distribution 
+                                        of petroleum products.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="experience-badge badge-past">Jul 2023 - May 2024</div>
+                        </div>
+                        <div class="experience-highlights">
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Managed LAN/WAN infrastructure supporting large-scale pipeline operations</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Deployed SD-WAN to enhance performance across geographically distributed sites</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Integrated IoT network connectivity for real-time pipeline monitoring</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Automated device provisioning using Ansible and Cisco DNA Center</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sanofi -->
+                <div class="experience-card">
+                    <div class="experience-header"></div>
+                    <div class="experience-content">
+                        <div class="experience-top">
+                            <div class="experience-info">
+                                <div class="experience-icon">
+                                    <i data-lucide="briefcase"></i>
+                                </div>
+                                <div class="experience-details">
+                                    <h3>Network Engineer</h3>
+                                    <div class="experience-meta">
+                                        <span class="experience-company">Sanofi</span>
+                                        <div class="meta-dot"></div>
+                                        <span>India</span>
+                                    </div>
+                                    <p class="experience-description">
+                                        Global healthcare company manufacturing prescription medicines, vaccines, 
+                                        and OTC products.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="experience-badge badge-past">Jun 2018 - Jul 2022</div>
+                        </div>
+                        <div class="experience-highlights">
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Designed redundant network architectures using HSRP, VRRP, and STP</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Implemented VLAN segmentation and NAC (Cisco ISE) for medical devices</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Managed data center networking using Cisco Nexus vPC and VMware NSX</span>
+                            </div>
+                            <div class="highlight-item">
+                                <i data-lucide="check-circle"></i>
+                                <span>Deployed SIEM (Splunk) for real-time security monitoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Technical Expertise</div>
+                <h2 class="section-title">Skills & Technologies</h2>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-icon">
+                            <i data-lucide="server"></i>
+                        </div>
+                        <h3 class="skill-card-title">Networking</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item">SD-WAN</div>
+                        <div class="skill-item">MPLS</div>
+                        <div class="skill-item">VLANs</div>
+                        <div class="skill-item">VPNs (IPSec/SSL)</div>
+                        <div class="skill-item">BGP</div>
+                        <div class="skill-item">OSPF</div>
+                        <div class="skill-item">TCP/IP</div>
+                        <div class="skill-item">DNS</div>
+                        <div class="skill-item">DHCP</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <h3 class="skill-card-title">Security</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item">Firewalls</div>
+                        <div class="skill-item">PCI DSS</div>
+                        <div class="skill-item">GDPR</div>
+                        <div class="skill-item">SIEM (Splunk)</div>
+                        <div class="skill-item">NAC</div>
+                        <div class="skill-item">Zero Trust</div>
+                        <div class="skill-item">Micro-segmentation</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-icon">
+                            <i data-lucide="cloud"></i>
+                        </div>
+                        <h3 class="skill-card-title">Cloud</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item">Azure</div>
+                        <div class="skill-item">Google Cloud</div>
+                        <div class="skill-item">AWS</div>
+                        <div class="skill-item">VMware NSX</div>
+                        <div class="skill-item">Hybrid Cloud</div>
+                        <div class="skill-item">Direct Connect</div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-icon">
+                            <i data-lucide="terminal"></i>
+                        </div>
+                        <h3 class="skill-card-title">Automation</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item">Python</div>
+                        <div class="skill-item">Ansible</div>
+                        <div class="skill-item">Cisco DNA Center</div>
+                        <div class="skill-item">SolarWinds</div>
+                        <div class="skill-item">Nagios</div>
+                        <div class="skill-item">NetFlow</div>
+                        <div class="skill-item">Wireshark</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="bg-gradient-alt">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Portfolio</div>
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header"></div>
+                    <div class="project-content">
+                        <div class="project-company">BOK Financial</div>
+                        <h3 class="project-title">Enterprise SD-WAN Implementation</h3>
+                        <p class="project-description">
+                            Designed and deployed SD-WAN solution across 50+ branch locations, reducing WAN 
+                            costs by 30% while improving application performance.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">SD-WAN</span>
+                            <span class="tech-tag">Azure</span>
+                            <span class="tech-tag">F5 Load Balancers</span>
+                            <span class="tech-tag">SolarWinds</span>
+                        </div>
+                        <div class="project-impact">
+                            <div>
+                                <div class="impact-label">Impact</div>
+                                <div class="impact-value">30% cost reduction, 99.9% uptime</div>
+                            </div>
+                            <i data-lucide="external-link"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header"></div>
+                    <div class="project-content">
+                        <div class="project-company">Magellan Midstream</div>
+                        <h3 class="project-title">IoT Network Infrastructure</h3>
+                        <p class="project-description">
+                            Built secure IoT network for real-time pipeline monitoring across geographically 
+                            distributed facilities.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">IoT</span>
+                            <span class="tech-tag">SD-WAN</span>
+                            <span class="tech-tag">IPSec VPN</span>
+                            <span class="tech-tag">QoS</span>
+                        </div>
+                        <div class="project-impact">
+                            <div>
+                                <div class="impact-label">Impact</div>
+                                <div class="impact-value">Real-time monitoring for 200+ sensors</div>
+                            </div>
+                            <i data-lucide="external-link"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header"></div>
+                    <div class="project-content">
+                        <div class="project-company">Sanofi</div>
+                        <h3 class="project-title">Healthcare Network Security</h3>
+                        <p class="project-description">
+                            Implemented zero-trust security model with micro-segmentation to protect sensitive 
+                            patient data.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Cisco ISE</span>
+                            <span class="tech-tag">NAC</span>
+                            <span class="tech-tag">SIEM</span>
+                            <span class="tech-tag">Splunk</span>
+                            <span class="tech-tag">VMware NSX</span>
+                        </div>
+                        <div class="project-impact">
+                            <div>
+                                <div class="impact-label">Impact</div>
+                                <div class="impact-value">100% compliance with healthcare standards</div>
+                            </div>
+                            <i data-lucide="external-link"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-container">
+            <div class="section-header" style="text-align: center; max-width: 48rem; margin-left: auto; margin-right: auto;">
+                <div class="section-badge">Get In Touch</div>
+                <h2 class="section-title">Let's Connect</h2>
+                <p class="section-description">
+                    I'm always open to discussing new opportunities, collaborations, or networking 
+                    with fellow professionals in the industry.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="mailto:bharath.guntaka06@gmail.com" class="contact-card">
+                    <div class="contact-icon">
+                        <i data-lucide="mail"></i>
+                    </div>
+                    <h3 class="contact-title">Email</h3>
+                    <p class="contact-value">bharath.guntaka06@gmail.com</p>
+                </a>
+
+                <a href="https://linkedin.com/in/bharathguntaka" target="_blank" class="contact-card">
+                    <div class="contact-icon">
+                        <i data-lucide="linkedin"></i>
+                    </div>
+                    <h3 class="contact-title">LinkedIn</h3>
+                    <p class="contact-value">bharathguntaka</p>
+                </a>
+
+                <a href="tel:+18323233384" class="contact-card">
+                    <div class="contact-icon">
+                        <i data-lucide="phone"></i>
+                    </div>
+                    <h3 class="contact-title">Phone</h3>
+                    <p class="contact-value">832-323-3384</p>
+                </a>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <h3 class="contact-form-title">Send a Message</h3>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Subject</label>
+                        <input type="text" placeholder="How can I help you?" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+                        <label>Message</label>
+                        <textarea rows="5" placeholder="Your message..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div>
+                <div class="footer-logo">
+                    <div class="footer-logo-box">BG</div>
+                    <div class="footer-logo-text">
+                        <div class="footer-name">Bharath Guntaka</div>
+                        <div class="footer-title">Network Engineer</div>
+                    </div>
+                </div>
+                <p class="footer-copyright">© 2026 Bharath Guntaka. All rights reserved.</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://linkedin.com/in/bharathguntaka" target="_blank">
+                    <i data-lucide="linkedin"></i>
+                </a>
+                <a href="https://github.com/bharathguntaka" target="_blank">
+                    <i data-lucide="github"></i>
+                </a>
+                <a href="mailto:bharath.guntaka06@gmail.com">
+                    <i data-lucide="mail"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Update active nav link
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
